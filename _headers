@@ -1,0 +1,16 @@
+# Cloudflare Pages / Netlify 通用的头配置
+# Service Worker 和入口页绝不能长缓存，否则更新了用户还停在旧版
+/sw.js
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+# Netlify 不认识 .webmanifest 扩展名，默认发 application/octet-stream，
+# Chrome 拿到这个 MIME 会直接忽略 manifest —— 这是"没有添加到主屏幕"的根因
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
